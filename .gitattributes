@@ -1,0 +1,13 @@
+# Keep the line endings the build writes (LF), on every computer
+* text=auto eol=lf
+
+# Windows-style for the note the team opens in Notepad
+site/HOW-TO-OPEN.txt text eol=crlf
+
+# Binary files
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary
+*.zip binary

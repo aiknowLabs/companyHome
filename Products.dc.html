@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Products | AiKnow Labs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="vendor/google-fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sec{padding:88px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.h2{font-size:38px;line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.015em;color:#F1F5FD}
+.lead{font-size:18px;line-height:1.6;color:#9FB0CC;margin:0 0 40px;max-width:680px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:linear-gradient(180deg,#0E1B33 0%,#0A1427 100%);border:1px solid #1D2E4E;border-radius:16px;padding:28px;box-shadow:0 0 0 1px rgba(45,212,191,.03),0 16px 40px rgba(0,0,0,.35)}
+.card h3{margin:0 0 10px;font-size:20px;font-weight:600;color:#F1F5FD}
+.card p{margin:0;font-size:16px;line-height:1.6;color:#9FB0CC}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:12px;font-weight:600;font-size:16px;box-sizing:border-box}
+.pri{background:linear-gradient(135deg,#2DD4BF,#22D3EE);color:#03201C;box-shadow:0 0 24px rgba(45,212,191,.35)}
+.sec2{border:1px solid #2C4062;color:#E8EEFA;background:rgba(14,27,51,.6)}
+.num{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--accent);margin-bottom:14px;display:block}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#9FB0CC}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#9FB0CC}
+.field input,.field textarea{min-height:44px;background:#070E1C;border:1px solid #2C4062;border-radius:8px;color:#E8EEFA;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box}
+.fl a{display:block;color:#9FB0CC;font-size:15px;margin-top:10px}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#134E4A,#0E7490);color:#CCFBF1;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #2C4062;border-radius:999px;padding:6px 12px;font-size:13px;color:#E8EEFA;background:rgba(7,14,28,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:#34D399}
+@keyframes ambdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-34px)}}
+@keyframes ambflow{to{stroke-dashoffset:-640}}
+@keyframes ambpulse{0%,100%{opacity:.2}50%{opacity:1}}
+.amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.amb .bl{animation:ambdrift 16s ease-in-out infinite}
+.amb .ln{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+.amb .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.amb .cd{transform-box:fill-box;transform-origin:center;animation:ambcndl 5s ease-in-out infinite}
+@keyframes ambcndl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.22)}}
+@media (prefers-reduced-motion:reduce){.amb .bl,.amb .ln,.amb .nd,.amb .cd{animation:none}}
+@keyframes mkscroll{to{transform:translateX(-1440px)}}
+@keyframes mkbreath{0%,100%{transform:scaleY(.88)}50%{transform:scaleY(1.12)}}
+@keyframes mkbar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.mk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mk .s1{animation:mkscroll 110s linear infinite}
+.mk .s2{animation:mkscroll 60s linear infinite}
+.mk .cd{transform-box:fill-box;transform-origin:50% 50%;animation:mkbreath 5s ease-in-out infinite}
+.mk .br{transform-box:fill-box;transform-origin:50% 100%;animation:mkbar 4s ease-in-out infinite}
+.mk .bl{animation:ambdrift 16s ease-in-out infinite}
+.mk .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.mk .fl{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+@media (prefers-reduced-motion:reduce){.mk .s1,.mk .s2,.mk .cd,.mk .br,.mk .bl,.mk .nd,.mk .fl{animation:none}}
+@keyframes hgwave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.hg rect{transform-box:fill-box;transform-origin:50% 100%;animation:hgwave 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hg rect{animation:none}}
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
+.sec .h2{animation-delay:.08s}
+.sec .lead{animation-delay:.16s}
+.sec .card:nth-child(1){animation-delay:.2s}
+.sec .card:nth-child(2){animation-delay:.32s}
+.sec .card:nth-child(3){animation-delay:.44s}
+.sec .card:nth-child(4){animation-delay:.56s}
+.sec .card:nth-child(5){animation-delay:.68s}
+.sec .card:nth-child(6){animation-delay:.8s}
+.sec .h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--accent);margin-top:14px;transform-origin:left;animation:sweep .9s .3s ease backwards}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px)}
+@supports (animation-timeline:view()){
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%;animation-delay:0s}
+.sec .card:nth-child(2){animation-range:entry 6% entry 46%}
+.sec .card:nth-child(3){animation-range:entry 12% entry 52%}
+.sec .card:nth-child(4){animation-range:entry 18% entry 58%}
+.sec .card:nth-child(5){animation-range:entry 24% entry 64%}
+.sec .card:nth-child(6){animation-range:entry 30% entry 70%}
+.sec .h2::after{animation:sweep linear backwards;animation-timeline:view();animation-range:entry 10% entry 50%;animation-delay:0s}
+}
+}
+@media (prefers-reduced-motion:no-preference){
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes zoomin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+header{animation:fadein .9s ease backwards}
+.fxs>*{animation:fadeup .9s cubic-bezier(.2,.7,.2,1) backwards}
+.fxs>*:nth-child(1){animation-delay:.15s}
+.fxs>*:nth-child(2){animation-delay:.3s}
+.fxs>*:nth-child(3){animation-delay:.45s}
+.fxs>*:nth-child(4){animation-delay:.6s}
+.fxs>*:nth-child(5){animation-delay:.75s}
+.fxi{animation:zoomin 1s .3s ease backwards}
+footer{animation:fadein 1s ease backwards}
+@supports (animation-timeline:view()){
+.sv>*{animation:fadeup linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%;animation-delay:0s}
+.sv>*:nth-child(2){animation-range:entry 8% entry 53%}
+.sv>*:nth-child(3){animation-range:entry 16% entry 61%}
+footer{animation:fadein linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+header{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.shim{background:linear-gradient(90deg,#5EEAD4,#22D3EE,#A5B4FC,#5EEAD4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hf{display:none}
+@media (min-width:1180px){.hf{display:block}}
+.gl{position:absolute;background:rgba(13,27,51,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(94,234,212,.24);border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);box-sizing:border-box}
+.gl .k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#9FB0CC}
+.gl .row{display:flex;align-items:center;gap:10px;font-size:14px;color:#E8EEFA;margin-top:10px}
+.gl .row i{width:8px;height:8px;border-radius:50%;background:#34D399;flex:none}
+@media (prefers-reduced-motion:no-preference){
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shim{to{background-position:300% 0}}
+@keyframes draw{0%{stroke-dashoffset:300}55%,100%{stroke-dashoffset:0}}
+@keyframes glowp{0%,100%{box-shadow:0 0 18px rgba(45,212,191,.3)}50%{box-shadow:0 0 34px rgba(45,212,191,.6)}}
+@keyframes dotp{0%,100%{opacity:.35}50%{opacity:1}}
+.shim{animation:shim 8s linear infinite}
+.pri{animation:glowp 3.2s ease-in-out infinite}
+.gl{animation:fadeup .9s .5s cubic-bezier(.2,.7,.2,1) backwards,bob 7s 1.5s ease-in-out infinite}
+.gl.b{animation:fadeup .9s .7s cubic-bezier(.2,.7,.2,1) backwards,bob 8.5s 1.6s ease-in-out -3s infinite}
+.gl.c{animation:fadeup .9s .9s cubic-bezier(.2,.7,.2,1) backwards,bob 9.5s 1.7s ease-in-out -5s infinite}
+.sp{stroke-dasharray:300;animation:draw 5s ease-in-out infinite}
+.gl .row i{animation:dotp 2.4s ease-in-out infinite}
+}
+.field select{min-height:44px;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box;background:#070E1C;border:1px solid #2C4062;color:#E8EEFA}
+.field input[type=number]{width:100%}
+.hv{position:relative}
+.hv:hover{z-index:45}
+.hv:focus{outline:none}
+.hv:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.pop{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(290px,86vw);transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;z-index:40;background:#0E1B33;border:1px solid rgba(94,234,212,.35);border-radius:14px;padding:16px 18px;box-shadow:0 20px 44px rgba(0,0,0,.55);text-align:left;box-sizing:border-box;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.pop::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.hv:hover>.pop,.hv:focus-within>.pop,.hv:focus>.pop{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.pop .pt{font-size:15px;font-weight:700;color:#F1F5FD;margin-bottom:6px;line-height:1.3}
+.pop .pd{font-size:14px;font-weight:400;line-height:1.55;color:#B7C5DE}
+.pop .pl{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.pop .pl:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){
+.card,.hv,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:scale(1.05);box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 28px rgba(45,212,191,.18);border-color:rgba(94,234,212,.55)}
+.hv:not(.card):hover{transform:scale(1.07)}
+.btn:hover{transform:translateY(-2px) scale(1.06)}
+.av{transition:transform .35s ease}
+.card:hover .av{transform:scale(1.12)}
+div>img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+div:hover>img{transform:scale(1.08)}
+}
+.media{position:relative;overflow:hidden;aspect-ratio:16/9;border-radius:12px;background:linear-gradient(135deg,#10233F 0%,#0B1830 55%,#122B45 100%);border:1px solid #1D2E4E}
+.media::before{content:attr(data-label);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 16px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5F7396}
+.media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card>.media:first-child{margin:-28px -28px 22px;border-radius:16px 16px 0 0;border:0;border-bottom:1px solid #1D2E4E}
+.media.hero{aspect-ratio:21/9;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+</style>
+</helmet>
+<div style="--accent: {{accent}}; background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%201600%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27d%27%20width%3D%2732%27%20height%3D%2732%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Ccircle%20cx%3D%272%27%20cy%3D%272%27%20r%3D%271.3%27%20fill%3D%27%231B3355%27%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2745%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27g%27%20x%3D%27-300%25%27%20y%3D%27-300%25%27%20width%3D%27700%25%27%20height%3D%27700%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%275%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%271440%27%20height%3D%271600%27%20fill%3D%27url%28%23d%29%27%20opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27560%27%20r%3D%27170%27%20fill%3D%27%232DD4BF%27%20opacity%3D%27.16%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%271180%27%20cy%3D%271000%27%20r%3D%27200%27%20fill%3D%27%236366F1%27%20opacity%3D%27.18%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%27760%27%20cy%3D%271300%27%20r%3D%27150%27%20fill%3D%27%232DD4BF%27%20opacity%3D%27.12%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M220%200C220%20260%201000%20300%201000%20700S220%201300%20220%201600%27%20stroke%3D%27%232DD4BF%27%20opacity%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M1220%200C1220%20300%20520%20420%20520%20800S1220%201200%201220%201600%27%20stroke%3D%27%2322D3EE%27%20opacity%3D%27.4%27%2F%3E%3Cpath%20d%3D%27M720%200C720%20220%20120%20360%20120%20780S720%201280%20720%201600%27%20stroke%3D%27%23818CF8%27%20opacity%3D%27.4%27%20stroke-dasharray%3D%276%208%27%2F%3E%3Cpath%20d%3D%27M1400%200C1400%20400%20860%20520%20860%20900S1400%201250%201400%201600%27%20stroke%3D%27%232DD4BF%27%20opacity%3D%27.25%27%2F%3E%3C%2Fg%3E%3Cg%20id%3D%27n%27%20fill%3D%27%237DF3E0%27%3E%3Ccircle%20cx%3D%271000%27%20cy%3D%27700%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27800%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27780%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27860%27%20cy%3D%27900%27%20r%3D%275%27%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%27%23n%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E') top center/100% auto repeat-y,#070E1C; color:#E8EEFA; font-family:'Inter',system-ui,sans-serif">
+<header style="border-bottom:1px solid #15233E;background:rgba(7,14,28,.72)"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px"><div class="brand" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px"><a href="Main.dc.html" aria-label="AiKnow Labs home"><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:50px;width:auto;display:block"></a><span class="tag" style="font-size:9px;letter-spacing:.1em;line-height:1;white-space:nowrap">FINTECH · QUANT · ALGORITHMS</span></div><nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:#B7C5DE"><a href="Trading.dc.html">Trading</a><a href="MarketAnalysis.dc.html">Market Analysis</a><a href="Platforms.dc.html">Algo Platforms</a><a href="Products.dc.html" style="color:#F1F5FD;border-bottom:2px solid var(--accent);padding-bottom:4px">Products</a><a href="Team.dc.html">Team</a><a href="Careers.dc.html">Careers</a></nav><div style="display:flex;align-items:center;gap:20px"><a class="btn pri" href="Contact.dc.html">Talk to us</a></div></div></header>
+<section style="background:radial-gradient(900px 420px at 80% 0%,rgba(15,42,68,.85) 0%,rgba(7,14,28,0) 70%)"><div class="wrap fxs" style="padding-top:56px;padding-bottom:48px"><p class="tag" style="margin:0 0 18px"><a href="Main.dc.html" style="color:#B7C5DE">Home</a> / Products</p><p class="eyebrow">Products</p><h1 style="font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;color:#F1F5FD;max-width:860px">Fintech products from AiKnow Labs.</h1><p class="lead" style="margin-bottom:0">Beyond trading, we build and operate our own platforms for payments, currency exchange and mobility.</p></div></section><section><div class="wrap sec"><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><div class="media" data-label="Product image · 1600×900"><img src="images/products/ivahini.jpg" alt="iVahini" loading="lazy" onerror="this.style.display='none'"></div><h3>iVahini</h3><p>Parking pre-booking, National Highway corridor freight bays and EV charging on one platform.</p><a href="IVahini.dc.html" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--accent)">View details →</a></div><div class="card"><div class="media" data-label="Product image · 1600×900"><img src="images/products/smart-transfer.jpg" alt="Smart Transfer" loading="lazy" onerror="this.style.display='none'"></div><h3>Smart Transfer</h3><p>International and domestic peer-to-peer payments through mobile phones and social apps, using digital ledger technology.</p><a href="SmartTransfer.dc.html" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--accent)">View details →</a></div><div class="card"><div class="media" data-label="Product image · 1600×900"><img src="images/products/flyx.jpg" alt="Flyx" loading="lazy" onerror="this.style.display='none'"></div><h3>Flyx</h3><p>Matches you with customers who want to exchange the other side currency.</p><a href="Flyx.dc.html" style="display:inline-block;margin-top:16px;font-weight:600;color:var(--accent)">View details →</a></div></div></div></section><section><div class="wrap sec"><div class="card" style="text-align:center;padding:48px 28px"><h3 style="font-size:28px;margin-bottom:12px">Have a product idea?</h3><p style="max-width:560px;margin:0 auto 24px">We build secure, cloud-ready fintech products.</p><div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn pri" href="Contact.dc.html">Talk to us</a></div></div></div></section>
+<footer style="border-top:1px solid #15233E;background:#050A15"><div class="wrap" style="padding-top:48px;padding-bottom:40px"><div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><div><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:48px;width:auto;display:block"></div><p style="color:#8A9AB8;font-size:14px;line-height:1.6;margin:10px 0 0">AiKnow Labs Pvt. Ltd., Bangalore.</p></div><div class="fl"><strong style="font-size:14px">Explore</strong><a href="Trading.dc.html">Trading</a><a href="Platforms.dc.html">Algo Platforms</a><a href="Products.dc.html">Products</a><a href="MarketAnalysis.dc.html">Market Analysis</a></div><div class="fl"><strong style="font-size:14px">Company</strong><a href="Team.dc.html">Team</a><a href="Careers.dc.html">Careers</a><a href="Contact.dc.html">Contact</a></div><div class="fl"><strong style="font-size:14px">Legal</strong><a href="Risk.dc.html">Risk disclosure</a><a href="Legal.dc.html">Privacy policy</a><a href="Legal.dc.html">Terms of use</a><a href="Legal.dc.html">Grievance contact</a></div></div><p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #15233E;color:#8A9AB8;font-size:13px;line-height:1.7">Risk disclosure: Trading in futures and options involves substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Nothing on this website is investment advice or an offer to buy or sell securities. [ADD REGISTRATION AND REGULATORY STATUS, IF APPLICABLE.] This website is not directed at US persons or any person where such use would be contrary to local law.</p><p style="margin:16px 0 0;color:#8A9AB8;font-size:13px">© 2026 AiKnow Labs Pvt. Ltd. All rights reserved.</p></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent || '#2DD4BF' };
+}
+}
+</script>
+</body>
+</html>

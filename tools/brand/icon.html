@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- App / tab icon: the logo mark on a white rounded tile. Rendered to PNG at several sizes
+     with headless Chrome (see README). The size comes from the window size. -->
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;width:100vw;height:100vh;overflow:hidden;background:transparent}
+.tile{position:absolute;inset:0;background:#fff;border-radius:22%;display:flex;align-items:center;justify-content:center}
+.tile.full{border-radius:0}
+.tile div{width:78%;height:78%;background:url(../../images/brand/mini-logo.jpeg) no-repeat 0 79%/100% auto}
+</style></head><body><div class="tile"><div></div></div>
+<script>if(location.hash=='#full')document.querySelector('.tile').classList.add('full')</script>
+</body></html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trading | AiKnow Labs</title>
+<meta name="description" content="NIFTY, BANK NIFTY and S&amp;P 500 derivatives, run as rules-based strategies. Every position is sized, hedged and monitored before and after entry.">
+<link rel="canonical" href="https://aiknow.in/trading.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AiKnow Labs">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="Trading | AiKnow Labs">
+<meta property="og:description" content="NIFTY, BANK NIFTY and S&amp;P 500 derivatives, run as rules-based strategies. Every position is sized, hedged and monitored before and after entry.">
+<meta property="og:url" content="https://aiknow.in/trading.html">
+<meta property="og:image" content="https://aiknow.in/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070E1C">
+<link rel="icon" href="favicon.ico" sizes="32x32 48x48">
+<link rel="icon" href="images/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="vendor/google-fonts/inter/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/google-fonts/fonts.css">
+<link rel="stylesheet" href="css/site-dark.css">
+<script src="js/dc-lite.js" defer></script>
+<script src="js/payoff-calculator.js" defer></script>
+<script src="js/main.js" defer></script>
+<script>addEventListener('load',function(){var c=getComputedStyle(document.documentElement).backgroundColor;if(c&&c!=='rgba(0, 0, 0, 0)'&&c!=='transparent')return;var d=document.createElement('div');d.setAttribute('style','position:sticky;top:0;z-index:9999;padding:14px 18px;background:#B91C1C;color:#fff;font:600 15px/1.5 system-ui,sans-serif;text-align:center');d.textContent='This page was opened without its files (css, images, vendor folders). '+'If you got a zip: right-click it, choose Extract All, then open index.html from the extracted folder. '+'Otherwise make sure the whole site folder was copied.';document.body.insertBefore(d,document.body.firstChild)});</script>
+</head>
+<body>
+<div class="page">
+<header class="site-header" style="border-bottom:1px solid #15233E;background:rgba(7,14,28,.72)"><div class="wrap hdr" style="display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:76px"><div class="brand" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px"><a href="index.html" aria-label="AiKnow Labs home"><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:50px;width:auto;display:block"></a><span class="tag" style="font-size:9px;letter-spacing:.1em;line-height:1;white-space:nowrap">FINTECH · QUANT · ALGORITHMS</span></div><nav class="site-nav" id="site-nav" aria-label="Main"><a href="trading.html" aria-current="page">Trading</a><a href="market-analysis.html">Market Analysis</a><a href="platforms.html">Algo Platforms</a><a href="products.html">Products</a><a href="team.html">Team</a><a href="careers.html">Careers</a><a class="btn pri nav-cta" href="contact.html">Talk to us</a></nav><div class="hdr-cta"><a class="btn pri" href="contact.html">Talk to us</a></div><button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu"><span></span><span></span><span></span></button></div></header>
+<section style="background:radial-gradient(900px 420px at 80% 0%,rgba(15,42,68,.85) 0%,rgba(7,14,28,0) 70%)"><div class="wrap fxs" style="padding-top:56px;padding-bottom:48px"><p class="tag" style="margin:0 0 18px"><a href="index.html" style="color:#B7C5DE">Home</a> / Trading</p><p class="eyebrow">Trading</p><h1 style="font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;color:#F1F5FD;max-width:860px">Index futures and options, traded with defined risk.</h1><p class="lead" style="margin-bottom:0">NIFTY, BANK NIFTY and S&amp;P 500 derivatives, run as rules-based strategies. Every position is sized, hedged and monitored before and after entry.</p></div></section><section><div class="wrap sec"><p class="eyebrow">Our approach</p><h2 class="h2">What we trade and how</h2><div style="height:24px"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="card"><h3>Index futures</h3><p>NIFTY, BANK NIFTY and S&amp;P 500 futures traded systematically with position limits.</p></div><div class="card"><h3>Options strategies</h3><p>Directional and defined-risk structures such as spreads and condors.</p></div><div class="card"><h3>Hedging</h3><p>Event and portfolio hedges managed alongside strategy exposure.</p></div><div class="card"><h3>Greeks monitoring</h3><p>Delta, gamma, theta and vega tracked by the risk engine.</p></div></div></div></section><div class="wrap" style="padding-bottom:88px">
+<div class="card" style="padding:32px">
+<p class="eyebrow">Payoff calculator</p>
+<h3 style="font-size:26px;margin:0 0 8px;color:#F1F5FD">See your option payoff at expiry</h3>
+<p style="margin:0 0 28px;font-size:16px;line-height:1.6;color:#9FB0CC;max-width:760px">Enter the current spot price, then add each option leg you hold: call (CE) or put (PE), buy or sell, strike and the premium paid or received. Press Calculate to see the payoff diagram. The example is an S&amp;P 500 short strangle.</p>
+<div style="display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start" data-payoff-calculator data-accent="#2DD4BF"><template>
+<div>
+<label class="field" style="max-width:260px;margin-bottom:20px">Current spot price<input type="number" step="any" inputmode="decimal" value="{{ calc.spot }}" onChange="{{ calc.onSpot }}"></label>
+<sc-for list="{{ calc.legs }}" as="leg" hint-placeholder-count="2">
+<div style="border:1px solid #1D2E4E;background:rgba(7,14,28,.55);border-radius:12px;padding:14px;margin-bottom:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="tag">LEG {{ leg.n }}</span><button type="button" onClick="{{ leg.onRemove }}" style="background:none;border:0;color:#9FB0CC;font:inherit;font-size:13px;cursor:pointer;padding:6px">Remove</button></div>
+<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))">
+<label class="field">Option<select value="{{ leg.type }}" onChange="{{ leg.onType }}"><option value="CE">CE (call)</option><option value="PE">PE (put)</option></select></label>
+<label class="field">Action<select value="{{ leg.side }}" onChange="{{ leg.onSide }}"><option value="BUY">Buy</option><option value="SELL">Sell</option></select></label>
+<label class="field">Strike<input type="number" step="any" inputmode="decimal" value="{{ leg.strike }}" onChange="{{ leg.onStrike }}"></label>
+<label class="field">Premium<input type="number" step="any" inputmode="decimal" value="{{ leg.prem }}" onChange="{{ leg.onPrem }}"></label>
+<label class="field">Quantity<input type="number" step="any" inputmode="decimal" value="{{ leg.qty }}" onChange="{{ leg.onQty }}"></label>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<button type="button" class="btn pri" onClick="{{ calc.onCalc }}" style="border:0;cursor:pointer;font-family:inherit">Calculate payoff</button>
+<sc-if value="{{ calc.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn sec2" onClick="{{ calc.onAdd }}" style="cursor:pointer;font-family:inherit">Add leg</button></sc-if>
+<button type="button" class="btn sec2" onClick="{{ calc.onReset }}" style="cursor:pointer;font-family:inherit">Reset</button>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#9FB0CC">Use quantity 1 to read the result in points, or enter units (lots multiplied by lot size) for the full amount.</p>
+</div>
+<div>
+<sc-if value="{{ calc.hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:16px;border:1px solid #EF4444;border-radius:12px;color:#F87171;font-size:15px">{{ calc.error }}</p></sc-if>
+<sc-if value="{{ calc.ok }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;width:100%;aspect-ratio:640/360;background:rgba(7,14,28,.55);border:1px solid #1D2E4E;border-radius:12px;overflow:hidden">
+<sc-for list="{{ calc.yticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;border-top:1px solid #1B2A47;{{ t.gridStyle }}"></div><div style="position:absolute;transform:translateY(-50%);font-size:11px;color:#9FB0CC;font-family:'JetBrains Mono',monospace;{{ t.labelStyle }}">{{ t.label }}</div></sc-for>
+<svg viewBox="0 0 640 360" role="img" aria-label="Payoff at expiry chart: profit above the zero line, loss below" style="position:absolute;left:0;top:0;width:100%;height:100%">
+<polygon points="{{ calc.profitPoly }}" fill="rgba(34,197,94,.30)"></polygon>
+<polygon points="{{ calc.lossPoly }}" fill="rgba(239,68,68,.30)"></polygon>
+<line x1="{{ calc.ml }}" y1="{{ calc.zeroY }}" x2="{{ calc.xr }}" y2="{{ calc.zeroY }}" stroke="#3F5580" stroke-width="1.5"></line>
+<line x1="{{ calc.spotX }}" y1="18" x2="{{ calc.spotX }}" y2="320" stroke="#A5B4FC" stroke-width="1.5" stroke-dasharray="5 5"></line>
+<polyline points="{{ calc.line }}" fill="none" stroke="#5EEAD4" stroke-width="2.6" stroke-linejoin="round"></polyline>
+</svg>
+<sc-for list="{{ calc.markers }}" as="m" hint-placeholder-count="2"><div style="position:absolute;border-left:1px dotted #3F5580;{{ m.lineStyle }}"></div><div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#E8EEFA;background:rgba(13,27,51,.85);border-radius:4px;padding:1px 5px;white-space:nowrap;{{ m.tagStyle }}">{{ m.label }}</div></sc-for>
+<sc-for list="{{ calc.xticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#9FB0CC;font-family:'JetBrains Mono',monospace;{{ t.style }}">{{ t.label }}</div></sc-for>
+<div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#A5B4FC;font-weight:600;{{ calc.spotStyle }}">Spot</div>
+</div>
+<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px">
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">MAX PROFIT</div><div style="font-size:20px;font-weight:700;color:#4ADE80;margin-top:4px">{{ calc.maxProfit }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">MAX LOSS</div><div style="font-size:20px;font-weight:700;color:#F87171;margin-top:4px">{{ calc.maxLoss }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">BREAKEVEN</div><div style="font-size:18px;font-weight:700;color:#F1F5FD;margin-top:4px">{{ calc.breakeven }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">P&amp;L AT SPOT</div><div style="font-size:18px;font-weight:700;color:#F1F5FD;margin-top:4px">{{ calc.atSpot }}</div><div style="font-size:12px;color:#9FB0CC;margin-top:2px">{{ calc.net }}</div></div>
+</div>
+<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:#9FB0CC">Payoff at expiry only. Excludes brokerage, taxes, margin and early exercise. Educational tool, not investment advice.</p>
+</sc-if>
+</div>
+</template><noscript><p>Turn on JavaScript to use the payoff calculator.</p></noscript></div>
+</div>
+</div>
+<section style="background:rgba(10,20,39,.6);border-top:1px solid #15233E;border-bottom:1px solid #15233E"><div class="wrap sec"><p class="eyebrow">Risk framework</p><h2 class="h2">Risk comes before returns.</h2><div style="height:24px"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><h3>Position sizing</h3><p>Every strategy has a maximum size and loss limit set before it goes live.</p></div><div class="card"><h3>Drawdown limits</h3><p>Trading pauses automatically when a drawdown limit is reached, until reviewed.</p></div><div class="card"><h3>Kill-switch</h3><p>A manual and automatic kill-switch can flatten positions and stop new orders.</p></div></div></div></section><section><div class="wrap sec"><div class="card" style="text-align:center;padding:48px 28px"><h3 style="font-size:28px;margin-bottom:12px">Talk to our team</h3><p style="max-width:560px;margin:0 auto 24px">Partnerships, platform enquiries or questions about our approach.</p><div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn pri" href="contact.html">Contact us</a><a class="btn sec2" href="market-analysis.html">Read market analysis</a></div></div></div></section>
+<footer style="border-top:1px solid #15233E;background:#050A15"><div class="wrap" style="padding-top:48px;padding-bottom:40px"><div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><div><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:48px;width:auto;display:block"></div><p style="color:#8A9AB8;font-size:14px;line-height:1.6;margin:10px 0 0">AiKnow Labs Pvt. Ltd., Bangalore.</p></div><div class="fl"><strong style="font-size:14px">Explore</strong><a href="trading.html">Trading</a><a href="platforms.html">Algo Platforms</a><a href="products.html">Products</a><a href="market-analysis.html">Market Analysis</a></div><div class="fl"><strong style="font-size:14px">Company</strong><a href="team.html">Team</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div><div class="fl"><strong style="font-size:14px">Legal</strong><a href="risk.html">Risk disclosure</a><a href="legal.html">Privacy policy</a><a href="legal.html">Terms of use</a><a href="legal.html">Grievance contact</a></div></div><p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #15233E;color:#8A9AB8;font-size:13px;line-height:1.7">Risk disclosure: Trading in futures and options involves substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Nothing on this website is investment advice or an offer to buy or sell securities. [ADD REGISTRATION AND REGULATORY STATUS, IF APPLICABLE.] This website is not directed at US persons or any person where such use would be contrary to local law.</p><p style="margin:16px 0 0;color:#8A9AB8;font-size:13px">© 2026 AiKnow Labs Pvt. Ltd. All rights reserved.</p></div></footer>
+</div>
+</body>
+</html>

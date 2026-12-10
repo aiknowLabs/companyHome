@@ -1,0 +1,20 @@
+{
+  "name": "AiKnow Labs",
+  "short_name": "AiKnow Labs",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070E1C",
+  "theme_color": "#070E1C",
+  "icons": [
+    {
+      "src": "/images/brand/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/images/brand/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

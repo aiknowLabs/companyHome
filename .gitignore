@@ -1,0 +1,17 @@
+# Shareable zip of the website, rebuilt by tools/build_site.py
+aiknow-site.zip
+*.zip
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# Local Claude settings
+.claude/settings.local.json

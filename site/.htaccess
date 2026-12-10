@@ -1,0 +1,2 @@
+# Apache hosts: show the custom 404 page. Other hosts (Netlify, GitHub Pages, Cloudflare Pages) use 404.html automatically.
+ErrorDocument 404 /404.html

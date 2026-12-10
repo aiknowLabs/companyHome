@@ -1,0 +1,16 @@
+AiKnow Labs website - how to open it
+=====================================
+
+1. If you received a zip: right-click it > Extract All. Do not open the pages from
+   inside the zip window - Windows then copies only that one file, and the page
+   shows up without styles, fonts or logos.
+2. Open index.html (dark theme) or index-light.html (light theme) from the
+   extracted folder. Keep every file and folder together:
+   css/  js/  images/  vendor/  and the .html files.
+3. Better preview (works exactly like the live site, including the 404 page):
+   open a terminal in this folder and run
+       python -m http.server 8000
+   then visit http://localhost:8000
+
+To publish: upload the whole contents of this folder to the web host's root
+(Netlify, Cloudflare Pages, GitHub Pages or any Apache/Nginx host).

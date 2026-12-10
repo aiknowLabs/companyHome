@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Risk disclosure | AiKnow Labs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="vendor/google-fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sec{padding:88px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.h2{font-size:36px;line-height:1.2;font-weight:700;margin:0 0 16px;letter-spacing:-.01em;color:#0F1B33}
+.lead{font-size:18px;line-height:1.6;color:#4A5873;margin:0 0 40px;max-width:680px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:#FFFFFF;border:1px solid #DDE3EE;border-radius:14px;padding:28px;box-shadow:0 1px 2px rgba(15,27,51,.04),0 8px 24px rgba(15,27,51,.05)}
+.card h3{margin:0 0 10px;font-size:20px;font-weight:600;color:#0F1B33}
+.card p{margin:0;font-size:16px;line-height:1.6;color:#4A5873}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:10px;font-weight:600;font-size:16px;box-sizing:border-box}
+.pri{background:var(--accent);color:#FFFFFF}
+.sec2{border:1px solid #C5CFE0;color:#0F1B33;background:#FFFFFF}
+.num{font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--accent);margin-bottom:12px;display:block}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#4A5873}
+.field input,.field textarea{min-height:44px;background:#FFFFFF;border:1px solid #C5CFE0;border-radius:8px;color:#0F1B33;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box}
+.fl a{display:block;color:#4A5873;font-size:15px;margin-top:10px}
+.mk{font-family:'JetBrains Mono',monospace;font-size:18px;color:#0F1B33}
+.mk span{display:block;font-family:Inter,sans-serif;font-size:14px;color:#5B6A87;margin-top:4px}
+.av{width:56px;height:56px;border-radius:50%;background:#E6F2F1;color:#0F766E;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:16px}
+@keyframes ambdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-34px)}}
+@keyframes ambflow{to{stroke-dashoffset:-640}}
+@keyframes ambpulse{0%,100%{opacity:.2}50%{opacity:1}}
+.amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.amb .bl{animation:ambdrift 16s ease-in-out infinite}
+.amb .ln{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+.amb .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.amb .cd{transform-box:fill-box;transform-origin:center;animation:ambcndl 5s ease-in-out infinite}
+@keyframes ambcndl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.22)}}
+@media (prefers-reduced-motion:reduce){.amb .bl,.amb .ln,.amb .nd,.amb .cd{animation:none}}
+@keyframes mkscroll{to{transform:translateX(-1440px)}}
+@keyframes mkbreath{0%,100%{transform:scaleY(.88)}50%{transform:scaleY(1.12)}}
+@keyframes mkbar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.mk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mk .s1{animation:mkscroll 110s linear infinite}
+.mk .s2{animation:mkscroll 60s linear infinite}
+.mk .cd{transform-box:fill-box;transform-origin:50% 50%;animation:mkbreath 5s ease-in-out infinite}
+.mk .br{transform-box:fill-box;transform-origin:50% 100%;animation:mkbar 4s ease-in-out infinite}
+.mk .bl{animation:ambdrift 16s ease-in-out infinite}
+.mk .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.mk .fl{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+@media (prefers-reduced-motion:reduce){.mk .s1,.mk .s2,.mk .cd,.mk .br,.mk .bl,.mk .nd,.mk .fl{animation:none}}
+@keyframes hgwave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.hg rect{transform-box:fill-box;transform-origin:50% 100%;animation:hgwave 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hg rect{animation:none}}
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
+.sec .h2{animation-delay:.08s}
+.sec .lead{animation-delay:.16s}
+.sec .card:nth-child(1){animation-delay:.2s}
+.sec .card:nth-child(2){animation-delay:.32s}
+.sec .card:nth-child(3){animation-delay:.44s}
+.sec .card:nth-child(4){animation-delay:.56s}
+.sec .card:nth-child(5){animation-delay:.68s}
+.sec .card:nth-child(6){animation-delay:.8s}
+.sec .h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--accent);margin-top:14px;transform-origin:left;animation:sweep .9s .3s ease backwards}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px)}
+@supports (animation-timeline:view()){
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%;animation-delay:0s}
+.sec .card:nth-child(2){animation-range:entry 6% entry 46%}
+.sec .card:nth-child(3){animation-range:entry 12% entry 52%}
+.sec .card:nth-child(4){animation-range:entry 18% entry 58%}
+.sec .card:nth-child(5){animation-range:entry 24% entry 64%}
+.sec .card:nth-child(6){animation-range:entry 30% entry 70%}
+.sec .h2::after{animation:sweep linear backwards;animation-timeline:view();animation-range:entry 10% entry 50%;animation-delay:0s}
+}
+}
+@media (prefers-reduced-motion:no-preference){
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes zoomin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+header{animation:fadein .9s ease backwards}
+.fxs>*{animation:fadeup .9s cubic-bezier(.2,.7,.2,1) backwards}
+.fxs>*:nth-child(1){animation-delay:.15s}
+.fxs>*:nth-child(2){animation-delay:.3s}
+.fxs>*:nth-child(3){animation-delay:.45s}
+.fxs>*:nth-child(4){animation-delay:.6s}
+.fxs>*:nth-child(5){animation-delay:.75s}
+.fxi{animation:zoomin 1s .3s ease backwards}
+footer{animation:fadein 1s ease backwards}
+@supports (animation-timeline:view()){
+.sv>*{animation:fadeup linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%;animation-delay:0s}
+.sv>*:nth-child(2){animation-range:entry 8% entry 53%}
+.sv>*:nth-child(3){animation-range:entry 16% entry 61%}
+footer{animation:fadein linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+header{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,118,110,.25)}
+.field select{min-height:44px;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box;background:#FFFFFF;border:1px solid #C5CFE0;color:#0F1B33}
+.field input[type=number]{width:100%}
+.hv{position:relative}
+.hv:hover{z-index:45}
+.hv:focus{outline:none}
+.hv:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.pop{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(290px,86vw);transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;z-index:40;background:#FFFFFF;border:1px solid #C5CFE0;border-radius:14px;padding:16px 18px;box-shadow:0 20px 44px rgba(15,27,51,.18);text-align:left;box-sizing:border-box;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.pop::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.hv:hover>.pop,.hv:focus-within>.pop,.hv:focus>.pop{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.pop .pt{font-size:15px;font-weight:700;color:#0F1B33;margin-bottom:6px;line-height:1.3}
+.pop .pd{font-size:14px;font-weight:400;line-height:1.55;color:#4A5873}
+.pop .pl{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.pop .pl:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){
+.card,.hv,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:scale(1.05);box-shadow:0 26px 54px rgba(15,27,51,.2),0 0 24px rgba(15,118,110,.14);border-color:rgba(15,118,110,.45)}
+.hv:not(.card):hover{transform:scale(1.07)}
+.btn:hover{transform:translateY(-2px) scale(1.06)}
+.av{transition:transform .35s ease}
+.card:hover .av{transform:scale(1.12)}
+div>img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+div:hover>img{transform:scale(1.08)}
+}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #C5CFE0;border-radius:999px;padding:6px 12px;font-size:13px;color:#0F1B33;background:#FFFFFF}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#5B6A87}
+</style>
+</helmet>
+<div style="--accent: {{accent}}; background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%201600%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27d%27%20width%3D%2732%27%20height%3D%2732%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Ccircle%20cx%3D%272%27%20cy%3D%272%27%20r%3D%271.3%27%20fill%3D%27%23D5DEEC%27%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2745%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27g%27%20x%3D%27-300%25%27%20y%3D%27-300%25%27%20width%3D%27700%25%27%20height%3D%27700%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%275%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%271440%27%20height%3D%271600%27%20fill%3D%27url%28%23d%29%27%20opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27560%27%20r%3D%27170%27%20fill%3D%27%2314B8A6%27%20opacity%3D%27.12%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%271180%27%20cy%3D%271000%27%20r%3D%27200%27%20fill%3D%27%236366F1%27%20opacity%3D%27.1%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%27760%27%20cy%3D%271300%27%20r%3D%27150%27%20fill%3D%27%2314B8A6%27%20opacity%3D%27.08%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M220%200C220%20260%201000%20300%201000%20700S220%201300%20220%201600%27%20stroke%3D%27%230F766E%27%20opacity%3D%27.45%27%2F%3E%3Cpath%20d%3D%27M1220%200C1220%20300%20520%20420%20520%20800S1220%201200%201220%201600%27%20stroke%3D%27%230891B2%27%20opacity%3D%27.35%27%2F%3E%3Cpath%20d%3D%27M720%200C720%20220%20120%20360%20120%20780S720%201280%20720%201600%27%20stroke%3D%27%236366F1%27%20opacity%3D%27.35%27%20stroke-dasharray%3D%276%208%27%2F%3E%3Cpath%20d%3D%27M1400%200C1400%20400%20860%20520%20860%20900S1400%201250%201400%201600%27%20stroke%3D%27%230F766E%27%20opacity%3D%27.25%27%2F%3E%3C%2Fg%3E%3Cg%20id%3D%27n%27%20fill%3D%27%230F766E%27%3E%3Ccircle%20cx%3D%271000%27%20cy%3D%27700%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27800%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27780%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27860%27%20cy%3D%27900%27%20r%3D%275%27%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%27%23n%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E') top center/100% auto repeat-y,#FFFFFF; color:#0F1B33; font-family:'Inter',system-ui,sans-serif">
+<header style="border-bottom:1px solid #E3E8F2;background:rgba(255,255,255,.88)"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px"><div class="brand" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px"><a href="Light.dc.html" aria-label="AiKnow Labs home"><img src="images/brand/logo.png" alt="AiKnow Labs" width="400" height="190" style="height:50px;width:auto;display:block"></a><span class="tag" style="font-size:9px;letter-spacing:.1em;line-height:1;white-space:nowrap">FINTECH · QUANT · ALGORITHMS</span></div><nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:#3A4A68"><a href="Trading-light.dc.html">Trading</a><a href="MarketAnalysis-light.dc.html">Market Analysis</a><a href="Platforms-light.dc.html">Algo Platforms</a><a href="Products-light.dc.html">Products</a><a href="Team-light.dc.html">Team</a><a href="Careers-light.dc.html">Careers</a></nav><div style="display:flex;align-items:center;gap:20px"><a class="btn pri" href="Contact-light.dc.html">Talk to us</a></div></div></header>
+<section style="background:radial-gradient(900px 420px at 80% 0%,rgba(214,232,238,.9) 0%,rgba(255,255,255,0) 70%)"><div class="wrap fxs" style="padding-top:56px;padding-bottom:48px"><p class="tag" style="margin:0 0 18px"><a href="Light.dc.html" style="color:#3A4A68">Home</a> / Risk disclosure</p><p class="eyebrow">Legal</p><h1 style="font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;color:#0F1B33;max-width:860px">Risk disclosure.</h1><p class="lead" style="margin-bottom:0">Please read this before using any information on this website.</p></div></section><section><div class="wrap" style="padding-bottom:72px"><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">Trading in futures and options involves substantial risk of loss and is not suitable for every investor. You can lose more than you invest.</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">Past performance, including backtested or illustrative results, does not guarantee future results.</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">Leverage magnifies both gains and losses. Margin requirements can change at short notice.</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">Algorithmic systems can fail because of software errors, data issues, connectivity problems or exchange outages.</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">Nothing on this website is investment advice, research or an offer to buy or sell securities. Please consult a qualified adviser.</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">[ADD REGISTRATION AND REGULATORY STATUS, IF APPLICABLE.]</p><p style="font-size:16px;line-height:1.75;color:#3A4A68;margin:0 0 18px;max-width:780px">This website is not directed at US persons or at any person where such use would be contrary to local law.</p></div></section>
+<footer style="border-top:1px solid #2A3A5C;background:#0F1B33"><div class="wrap" style="padding-top:48px;padding-bottom:40px"><div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><div><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:48px;width:auto;display:block"></div><p style="color:#A9B6D0;font-size:14px;line-height:1.6;margin:10px 0 0">AiKnow Labs Pvt. Ltd., Bangalore.</p></div><div class="fl"><strong style="font-size:14px;color:#E6EBF5">Explore</strong><a style="color:#A9B6D0" href="Trading-light.dc.html">Trading</a><a style="color:#A9B6D0" href="Platforms-light.dc.html">Algo Platforms</a><a style="color:#A9B6D0" href="Products-light.dc.html">Products</a><a style="color:#A9B6D0" href="MarketAnalysis-light.dc.html">Market Analysis</a></div><div class="fl"><strong style="font-size:14px;color:#E6EBF5">Company</strong><a style="color:#A9B6D0" href="Team-light.dc.html">Team</a><a style="color:#A9B6D0" href="Careers-light.dc.html">Careers</a><a style="color:#A9B6D0" href="Contact-light.dc.html">Contact</a></div><div class="fl"><strong style="font-size:14px;color:#E6EBF5">Legal</strong><a style="color:#A9B6D0" href="Risk-light.dc.html">Risk disclosure</a><a style="color:#A9B6D0" href="Legal-light.dc.html">Privacy policy</a><a style="color:#A9B6D0" href="Legal-light.dc.html">Terms of use</a><a style="color:#A9B6D0" href="Legal-light.dc.html">Grievance contact</a></div></div><p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #2A3A5C;color:#A9B6D0;font-size:13px;line-height:1.7">Risk disclosure: Trading in futures and options involves substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Nothing on this website is investment advice or an offer to buy or sell securities. [ADD REGISTRATION AND REGULATORY STATUS, IF APPLICABLE.] This website is not directed at US persons or any person where such use would be contrary to local law.</p><p style="margin:16px 0 0;color:#A9B6D0;font-size:13px">© 2026 AiKnow Labs Pvt. Ltd. All rights reserved.</p></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#0F766E"},"$preview":{"width":1440,"height":2400}}'>
+class Component extends DCLogic {
+renderVals() {
+return { accent: this.props.accent || '#0F766E' };
+}
+}
+</script>
+</body>
+</html>

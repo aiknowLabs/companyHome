@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Trading | AiKnow Labs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="vendor/google-fonts/fonts.css">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px;box-sizing:border-box}
+.sec{padding:88px 0}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin:0 0 12px}
+.h2{font-size:38px;line-height:1.15;font-weight:700;margin:0 0 16px;letter-spacing:-.015em;color:#F1F5FD}
+.lead{font-size:18px;line-height:1.6;color:#9FB0CC;margin:0 0 40px;max-width:680px}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:linear-gradient(180deg,#0E1B33 0%,#0A1427 100%);border:1px solid #1D2E4E;border-radius:16px;padding:28px;box-shadow:0 0 0 1px rgba(45,212,191,.03),0 16px 40px rgba(0,0,0,.35)}
+.card h3{margin:0 0 10px;font-size:20px;font-weight:600;color:#F1F5FD}
+.card p{margin:0;font-size:16px;line-height:1.6;color:#9FB0CC}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:12px;font-weight:600;font-size:16px;box-sizing:border-box}
+.pri{background:linear-gradient(135deg,#2DD4BF,#22D3EE);color:#03201C;box-shadow:0 0 24px rgba(45,212,191,.35)}
+.sec2{border:1px solid #2C4062;color:#E8EEFA;background:rgba(14,27,51,.6)}
+.num{font-family:'JetBrains Mono',monospace;font-size:22px;color:var(--accent);margin-bottom:14px;display:block}
+.tag{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.08em;color:#9FB0CC}
+.field{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#9FB0CC}
+.field input,.field textarea{min-height:44px;background:#070E1C;border:1px solid #2C4062;border-radius:8px;color:#E8EEFA;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box}
+.fl a{display:block;color:#9FB0CC;font-size:15px;margin-top:10px}
+.av{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#134E4A,#0E7490);color:#CCFBF1;display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:16px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid #2C4062;border-radius:999px;padding:6px 12px;font-size:13px;color:#E8EEFA;background:rgba(7,14,28,.6)}
+.dot{width:8px;height:8px;border-radius:50%;background:#34D399}
+@keyframes ambdrift{0%,100%{transform:translate(0,0)}50%{transform:translate(50px,-34px)}}
+@keyframes ambflow{to{stroke-dashoffset:-640}}
+@keyframes ambpulse{0%,100%{opacity:.2}50%{opacity:1}}
+.amb{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.amb .bl{animation:ambdrift 16s ease-in-out infinite}
+.amb .ln{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+.amb .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.amb .cd{transform-box:fill-box;transform-origin:center;animation:ambcndl 5s ease-in-out infinite}
+@keyframes ambcndl{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.22)}}
+@media (prefers-reduced-motion:reduce){.amb .bl,.amb .ln,.amb .nd,.amb .cd{animation:none}}
+@keyframes mkscroll{to{transform:translateX(-1440px)}}
+@keyframes mkbreath{0%,100%{transform:scaleY(.88)}50%{transform:scaleY(1.12)}}
+@keyframes mkbar{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.mk{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.mk .s1{animation:mkscroll 110s linear infinite}
+.mk .s2{animation:mkscroll 60s linear infinite}
+.mk .cd{transform-box:fill-box;transform-origin:50% 50%;animation:mkbreath 5s ease-in-out infinite}
+.mk .br{transform-box:fill-box;transform-origin:50% 100%;animation:mkbar 4s ease-in-out infinite}
+.mk .bl{animation:ambdrift 16s ease-in-out infinite}
+.mk .nd{animation:ambpulse 4.5s ease-in-out infinite}
+.mk .fl{stroke-dasharray:10 18;animation:ambflow 26s linear infinite}
+@media (prefers-reduced-motion:reduce){.mk .s1,.mk .s2,.mk .cd,.mk .br,.mk .bl,.mk .nd,.mk .fl{animation:none}}
+@keyframes hgwave{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
+.hg rect{transform-box:fill-box;transform-origin:50% 100%;animation:hgwave 3.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.hg rect{animation:none}}
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+@keyframes sweep{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise .85s cubic-bezier(.2,.7,.2,1) backwards}
+.sec .h2{animation-delay:.08s}
+.sec .lead{animation-delay:.16s}
+.sec .card:nth-child(1){animation-delay:.2s}
+.sec .card:nth-child(2){animation-delay:.32s}
+.sec .card:nth-child(3){animation-delay:.44s}
+.sec .card:nth-child(4){animation-delay:.56s}
+.sec .card:nth-child(5){animation-delay:.68s}
+.sec .card:nth-child(6){animation-delay:.8s}
+.sec .h2::after{content:"";display:block;width:56px;height:3px;border-radius:2px;background:var(--accent);margin-top:14px;transform-origin:left;animation:sweep .9s .3s ease backwards}
+.card{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover{transform:translateY(-4px)}
+@supports (animation-timeline:view()){
+.sec .eyebrow,.sec .h2,.sec .lead,.sec .card{animation:rise linear backwards;animation-timeline:view();animation-range:entry 0% entry 40%;animation-delay:0s}
+.sec .card:nth-child(2){animation-range:entry 6% entry 46%}
+.sec .card:nth-child(3){animation-range:entry 12% entry 52%}
+.sec .card:nth-child(4){animation-range:entry 18% entry 58%}
+.sec .card:nth-child(5){animation-range:entry 24% entry 64%}
+.sec .card:nth-child(6){animation-range:entry 30% entry 70%}
+.sec .h2::after{animation:sweep linear backwards;animation-timeline:view();animation-range:entry 10% entry 50%;animation-delay:0s}
+}
+}
+@media (prefers-reduced-motion:no-preference){
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes fadeup{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes zoomin{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+header{animation:fadein .9s ease backwards}
+.fxs>*{animation:fadeup .9s cubic-bezier(.2,.7,.2,1) backwards}
+.fxs>*:nth-child(1){animation-delay:.15s}
+.fxs>*:nth-child(2){animation-delay:.3s}
+.fxs>*:nth-child(3){animation-delay:.45s}
+.fxs>*:nth-child(4){animation-delay:.6s}
+.fxs>*:nth-child(5){animation-delay:.75s}
+.fxi{animation:zoomin 1s .3s ease backwards}
+footer{animation:fadein 1s ease backwards}
+@supports (animation-timeline:view()){
+.sv>*{animation:fadeup linear backwards;animation-timeline:view();animation-range:entry 0% entry 45%;animation-delay:0s}
+.sv>*:nth-child(2){animation-range:entry 8% entry 53%}
+.sv>*:nth-child(3){animation-range:entry 16% entry 61%}
+footer{animation:fadein linear backwards;animation-timeline:view();animation-range:entry 0% entry 70%}
+}
+}
+header{position:sticky;top:0;z-index:50;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn{transition:transform .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.shim{background:linear-gradient(90deg,#5EEAD4,#22D3EE,#A5B4FC,#5EEAD4);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.hf{display:none}
+@media (min-width:1180px){.hf{display:block}}
+.gl{position:absolute;background:rgba(13,27,51,.58);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(94,234,212,.24);border-radius:16px;padding:16px 18px;box-shadow:0 18px 40px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.07);box-sizing:border-box}
+.gl .k{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#9FB0CC}
+.gl .row{display:flex;align-items:center;gap:10px;font-size:14px;color:#E8EEFA;margin-top:10px}
+.gl .row i{width:8px;height:8px;border-radius:50%;background:#34D399;flex:none}
+@media (prefers-reduced-motion:no-preference){
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes shim{to{background-position:300% 0}}
+@keyframes draw{0%{stroke-dashoffset:300}55%,100%{stroke-dashoffset:0}}
+@keyframes glowp{0%,100%{box-shadow:0 0 18px rgba(45,212,191,.3)}50%{box-shadow:0 0 34px rgba(45,212,191,.6)}}
+@keyframes dotp{0%,100%{opacity:.35}50%{opacity:1}}
+.shim{animation:shim 8s linear infinite}
+.pri{animation:glowp 3.2s ease-in-out infinite}
+.gl{animation:fadeup .9s .5s cubic-bezier(.2,.7,.2,1) backwards,bob 7s 1.5s ease-in-out infinite}
+.gl.b{animation:fadeup .9s .7s cubic-bezier(.2,.7,.2,1) backwards,bob 8.5s 1.6s ease-in-out -3s infinite}
+.gl.c{animation:fadeup .9s .9s cubic-bezier(.2,.7,.2,1) backwards,bob 9.5s 1.7s ease-in-out -5s infinite}
+.sp{stroke-dasharray:300;animation:draw 5s ease-in-out infinite}
+.gl .row i{animation:dotp 2.4s ease-in-out infinite}
+}
+.field select{min-height:44px;border-radius:8px;padding:10px 12px;font:inherit;font-size:16px;box-sizing:border-box;background:#070E1C;border:1px solid #2C4062;color:#E8EEFA}
+.field input[type=number]{width:100%}
+.hv{position:relative}
+.hv:hover{z-index:45}
+.hv:focus{outline:none}
+.hv:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:12px}
+.pop{position:absolute;left:50%;bottom:calc(100% + 12px);width:min(290px,86vw);transform:translate(-50%,8px);opacity:0;visibility:hidden;pointer-events:none;z-index:40;background:#0E1B33;border:1px solid rgba(94,234,212,.35);border-radius:14px;padding:16px 18px;box-shadow:0 20px 44px rgba(0,0,0,.55);text-align:left;box-sizing:border-box;transition:opacity .2s ease,transform .2s ease,visibility .2s}
+.pop::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px}
+.hv:hover>.pop,.hv:focus-within>.pop,.hv:focus>.pop{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.pop .pt{font-size:15px;font-weight:700;color:#F1F5FD;margin-bottom:6px;line-height:1.3}
+.pop .pd{font-size:14px;font-weight:400;line-height:1.55;color:#B7C5DE}
+.pop .pl{display:inline-block;margin-top:10px;font-size:14px;font-weight:600;color:var(--accent)}
+.pop .pl:hover{text-decoration:underline}
+@media (prefers-reduced-motion:no-preference){
+.card,.hv,.btn{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,border-color .35s ease}
+.card:hover{transform:scale(1.05);box-shadow:0 26px 54px rgba(0,0,0,.5),0 0 28px rgba(45,212,191,.18);border-color:rgba(94,234,212,.55)}
+.hv:not(.card):hover{transform:scale(1.07)}
+.btn:hover{transform:translateY(-2px) scale(1.06)}
+.av{transition:transform .35s ease}
+.card:hover .av{transform:scale(1.12)}
+div>img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+div:hover>img{transform:scale(1.08)}
+}
+</style>
+</helmet>
+<div style="--accent: {{accent}}; background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%201440%201600%27%3E%3Cdefs%3E%3Cpattern%20id%3D%27d%27%20width%3D%2732%27%20height%3D%2732%27%20patternUnits%3D%27userSpaceOnUse%27%3E%3Ccircle%20cx%3D%272%27%20cy%3D%272%27%20r%3D%271.3%27%20fill%3D%27%231B3355%27%2F%3E%3C%2Fpattern%3E%3Cfilter%20id%3D%27b%27%20x%3D%27-60%25%27%20y%3D%27-60%25%27%20width%3D%27220%25%27%20height%3D%27220%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%2745%27%2F%3E%3C%2Ffilter%3E%3Cfilter%20id%3D%27g%27%20x%3D%27-300%25%27%20y%3D%27-300%25%27%20width%3D%27700%25%27%20height%3D%27700%25%27%3E%3CfeGaussianBlur%20stdDeviation%3D%275%27%2F%3E%3C%2Ffilter%3E%3C%2Fdefs%3E%3Crect%20width%3D%271440%27%20height%3D%271600%27%20fill%3D%27url%28%23d%29%27%20opacity%3D%271%27%2F%3E%3Ccircle%20cx%3D%27200%27%20cy%3D%27560%27%20r%3D%27170%27%20fill%3D%27%232DD4BF%27%20opacity%3D%27.16%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%271180%27%20cy%3D%271000%27%20r%3D%27200%27%20fill%3D%27%236366F1%27%20opacity%3D%27.18%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Ccircle%20cx%3D%27760%27%20cy%3D%271300%27%20r%3D%27150%27%20fill%3D%27%232DD4BF%27%20opacity%3D%27.12%27%20filter%3D%27url%28%23b%29%27%2F%3E%3Cg%20fill%3D%27none%27%20stroke-width%3D%271.6%27%3E%3Cpath%20d%3D%27M220%200C220%20260%201000%20300%201000%20700S220%201300%20220%201600%27%20stroke%3D%27%232DD4BF%27%20opacity%3D%27.5%27%2F%3E%3Cpath%20d%3D%27M1220%200C1220%20300%20520%20420%20520%20800S1220%201200%201220%201600%27%20stroke%3D%27%2322D3EE%27%20opacity%3D%27.4%27%2F%3E%3Cpath%20d%3D%27M720%200C720%20220%20120%20360%20120%20780S720%201280%20720%201600%27%20stroke%3D%27%23818CF8%27%20opacity%3D%27.4%27%20stroke-dasharray%3D%276%208%27%2F%3E%3Cpath%20d%3D%27M1400%200C1400%20400%20860%20520%20860%20900S1400%201250%201400%201600%27%20stroke%3D%27%232DD4BF%27%20opacity%3D%27.25%27%2F%3E%3C%2Fg%3E%3Cg%20id%3D%27n%27%20fill%3D%27%237DF3E0%27%3E%3Ccircle%20cx%3D%271000%27%20cy%3D%27700%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27520%27%20cy%3D%27800%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27120%27%20cy%3D%27780%27%20r%3D%275%27%2F%3E%3Ccircle%20cx%3D%27860%27%20cy%3D%27900%27%20r%3D%275%27%2F%3E%3C%2Fg%3E%3Cuse%20href%3D%27%23n%27%20filter%3D%27url%28%23g%29%27%2F%3E%3C%2Fsvg%3E') top center/100% auto repeat-y,#070E1C; color:#E8EEFA; font-family:'Inter',system-ui,sans-serif">
+<header style="border-bottom:1px solid #15233E;background:rgba(7,14,28,.72)"><div class="wrap" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;min-height:76px"><div class="brand" style="display:flex;flex-direction:column;align-items:flex-start;gap:3px"><a href="Main.dc.html" aria-label="AiKnow Labs home"><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:50px;width:auto;display:block"></a><span class="tag" style="font-size:9px;letter-spacing:.1em;line-height:1;white-space:nowrap">FINTECH · QUANT · ALGORITHMS</span></div><nav style="display:flex;flex-wrap:wrap;gap:24px;font-size:15px;color:#B7C5DE"><a href="Trading.dc.html" style="color:#F1F5FD;border-bottom:2px solid var(--accent);padding-bottom:4px">Trading</a><a href="MarketAnalysis.dc.html">Market Analysis</a><a href="Platforms.dc.html">Algo Platforms</a><a href="Products.dc.html">Products</a><a href="Team.dc.html">Team</a><a href="Careers.dc.html">Careers</a></nav><div style="display:flex;align-items:center;gap:20px"><a class="btn pri" href="Contact.dc.html">Talk to us</a></div></div></header>
+<section style="background:radial-gradient(900px 420px at 80% 0%,rgba(15,42,68,.85) 0%,rgba(7,14,28,0) 70%)"><div class="wrap fxs" style="padding-top:56px;padding-bottom:48px"><p class="tag" style="margin:0 0 18px"><a href="Main.dc.html" style="color:#B7C5DE">Home</a> / Trading</p><p class="eyebrow">Trading</p><h1 style="font-size:48px;line-height:1.1;margin:0 0 18px;letter-spacing:-.02em;color:#F1F5FD;max-width:860px">Index futures and options, traded with defined risk.</h1><p class="lead" style="margin-bottom:0">NIFTY, BANK NIFTY and S&amp;P 500 derivatives, run as rules-based strategies. Every position is sized, hedged and monitored before and after entry.</p></div></section><section><div class="wrap sec"><p class="eyebrow">Our approach</p><h2 class="h2">What we trade and how</h2><div style="height:24px"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"><div class="card"><h3>Index futures</h3><p>NIFTY, BANK NIFTY and S&amp;P 500 futures traded systematically with position limits.</p></div><div class="card"><h3>Options strategies</h3><p>Directional and defined-risk structures such as spreads and condors.</p></div><div class="card"><h3>Hedging</h3><p>Event and portfolio hedges managed alongside strategy exposure.</p></div><div class="card"><h3>Greeks monitoring</h3><p>Delta, gamma, theta and vega tracked by the risk engine.</p></div></div></div></section><div class="wrap" style="padding-bottom:88px">
+<div class="card" style="padding:32px">
+<p class="eyebrow">Payoff calculator</p>
+<h3 style="font-size:26px;margin:0 0 8px;color:#F1F5FD">See your option payoff at expiry</h3>
+<p style="margin:0 0 28px;font-size:16px;line-height:1.6;color:#9FB0CC;max-width:760px">Enter the current spot price, then add each option leg you hold: call (CE) or put (PE), buy or sell, strike and the premium paid or received. Press Calculate to see the payoff diagram. The example is an S&amp;P 500 short strangle.</p>
+<div style="display:grid;gap:36px;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));align-items:start">
+<div>
+<label class="field" style="max-width:260px;margin-bottom:20px">Current spot price<input type="number" step="any" inputmode="decimal" value="{{ calc.spot }}" onChange="{{ calc.onSpot }}"></label>
+<sc-for list="{{ calc.legs }}" as="leg" hint-placeholder-count="2">
+<div style="border:1px solid #1D2E4E;background:rgba(7,14,28,.55);border-radius:12px;padding:14px;margin-bottom:12px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="tag">LEG {{ leg.n }}</span><button type="button" onClick="{{ leg.onRemove }}" style="background:none;border:0;color:#9FB0CC;font:inherit;font-size:13px;cursor:pointer;padding:6px">Remove</button></div>
+<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))">
+<label class="field">Option<select value="{{ leg.type }}" onChange="{{ leg.onType }}"><option value="CE">CE (call)</option><option value="PE">PE (put)</option></select></label>
+<label class="field">Action<select value="{{ leg.side }}" onChange="{{ leg.onSide }}"><option value="BUY">Buy</option><option value="SELL">Sell</option></select></label>
+<label class="field">Strike<input type="number" step="any" inputmode="decimal" value="{{ leg.strike }}" onChange="{{ leg.onStrike }}"></label>
+<label class="field">Premium<input type="number" step="any" inputmode="decimal" value="{{ leg.prem }}" onChange="{{ leg.onPrem }}"></label>
+<label class="field">Quantity<input type="number" step="any" inputmode="decimal" value="{{ leg.qty }}" onChange="{{ leg.onQty }}"></label>
+</div>
+</div>
+</sc-for>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:8px">
+<button type="button" class="btn pri" onClick="{{ calc.onCalc }}" style="border:0;cursor:pointer;font-family:inherit">Calculate payoff</button>
+<sc-if value="{{ calc.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" class="btn sec2" onClick="{{ calc.onAdd }}" style="cursor:pointer;font-family:inherit">Add leg</button></sc-if>
+<button type="button" class="btn sec2" onClick="{{ calc.onReset }}" style="cursor:pointer;font-family:inherit">Reset</button>
+</div>
+<p style="margin:14px 0 0;font-size:13px;line-height:1.6;color:#9FB0CC">Use quantity 1 to read the result in points, or enter units (lots multiplied by lot size) for the full amount.</p>
+</div>
+<div>
+<sc-if value="{{ calc.hasError }}" hint-placeholder-val="{{ false }}"><p role="alert" style="margin:0;padding:16px;border:1px solid #EF4444;border-radius:12px;color:#F87171;font-size:15px">{{ calc.error }}</p></sc-if>
+<sc-if value="{{ calc.ok }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;width:100%;aspect-ratio:640/360;background:rgba(7,14,28,.55);border:1px solid #1D2E4E;border-radius:12px;overflow:hidden">
+<sc-for list="{{ calc.yticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;border-top:1px solid #1B2A47;{{ t.gridStyle }}"></div><div style="position:absolute;transform:translateY(-50%);font-size:11px;color:#9FB0CC;font-family:'JetBrains Mono',monospace;{{ t.labelStyle }}">{{ t.label }}</div></sc-for>
+<svg viewBox="0 0 640 360" role="img" aria-label="Payoff at expiry chart: profit above the zero line, loss below" style="position:absolute;left:0;top:0;width:100%;height:100%">
+<polygon points="{{ calc.profitPoly }}" fill="rgba(34,197,94,.30)"></polygon>
+<polygon points="{{ calc.lossPoly }}" fill="rgba(239,68,68,.30)"></polygon>
+<line x1="{{ calc.ml }}" y1="{{ calc.zeroY }}" x2="{{ calc.xr }}" y2="{{ calc.zeroY }}" stroke="#3F5580" stroke-width="1.5"></line>
+<line x1="{{ calc.spotX }}" y1="18" x2="{{ calc.spotX }}" y2="320" stroke="#A5B4FC" stroke-width="1.5" stroke-dasharray="5 5"></line>
+<polyline points="{{ calc.line }}" fill="none" stroke="#5EEAD4" stroke-width="2.6" stroke-linejoin="round"></polyline>
+</svg>
+<sc-for list="{{ calc.markers }}" as="m" hint-placeholder-count="2"><div style="position:absolute;border-left:1px dotted #3F5580;{{ m.lineStyle }}"></div><div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#E8EEFA;background:rgba(13,27,51,.85);border-radius:4px;padding:1px 5px;white-space:nowrap;{{ m.tagStyle }}">{{ m.label }}</div></sc-for>
+<sc-for list="{{ calc.xticks }}" as="t" hint-placeholder-count="5"><div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#9FB0CC;font-family:'JetBrains Mono',monospace;{{ t.style }}">{{ t.label }}</div></sc-for>
+<div style="position:absolute;transform:translateX(-50%);font-size:11px;color:#A5B4FC;font-weight:600;{{ calc.spotStyle }}">Spot</div>
+</div>
+<div style="display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:16px">
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">MAX PROFIT</div><div style="font-size:20px;font-weight:700;color:#4ADE80;margin-top:4px">{{ calc.maxProfit }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">MAX LOSS</div><div style="font-size:20px;font-weight:700;color:#F87171;margin-top:4px">{{ calc.maxLoss }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">BREAKEVEN</div><div style="font-size:18px;font-weight:700;color:#F1F5FD;margin-top:4px">{{ calc.breakeven }}</div></div>
+<div style="border:1px solid #1D2E4E;border-radius:12px;padding:12px 14px"><div class="tag">P&amp;L AT SPOT</div><div style="font-size:18px;font-weight:700;color:#F1F5FD;margin-top:4px">{{ calc.atSpot }}</div><div style="font-size:12px;color:#9FB0CC;margin-top:2px">{{ calc.net }}</div></div>
+</div>
+<p style="margin:14px 0 0;font-size:12px;line-height:1.6;color:#9FB0CC">Payoff at expiry only. Excludes brokerage, taxes, margin and early exercise. Educational tool, not investment advice.</p>
+</sc-if>
+</div>
+</div>
+</div>
+</div>
+<section style="background:rgba(10,20,39,.6);border-top:1px solid #15233E;border-bottom:1px solid #15233E"><div class="wrap sec"><p class="eyebrow">Risk framework</p><h2 class="h2">Risk comes before returns.</h2><div style="height:24px"></div><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(260px,1fr))"><div class="card"><h3>Position sizing</h3><p>Every strategy has a maximum size and loss limit set before it goes live.</p></div><div class="card"><h3>Drawdown limits</h3><p>Trading pauses automatically when a drawdown limit is reached, until reviewed.</p></div><div class="card"><h3>Kill-switch</h3><p>A manual and automatic kill-switch can flatten positions and stop new orders.</p></div></div></div></section><section><div class="wrap sec"><div class="card" style="text-align:center;padding:48px 28px"><h3 style="font-size:28px;margin-bottom:12px">Talk to our team</h3><p style="max-width:560px;margin:0 auto 24px">Partnerships, platform enquiries or questions about our approach.</p><div style="display:flex;flex-wrap:wrap;gap:14px;justify-content:center"><a class="btn pri" href="Contact.dc.html">Contact us</a><a class="btn sec2" href="MarketAnalysis.dc.html">Read market analysis</a></div></div></div></section>
+<footer style="border-top:1px solid #15233E;background:#050A15"><div class="wrap" style="padding-top:48px;padding-bottom:40px"><div style="display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div><div><img src="images/brand/logo-white.png" alt="AiKnow Labs" width="400" height="190" style="height:48px;width:auto;display:block"></div><p style="color:#8A9AB8;font-size:14px;line-height:1.6;margin:10px 0 0">AiKnow Labs Pvt. Ltd., Bangalore.</p></div><div class="fl"><strong style="font-size:14px">Explore</strong><a href="Trading.dc.html">Trading</a><a href="Platforms.dc.html">Algo Platforms</a><a href="Products.dc.html">Products</a><a href="MarketAnalysis.dc.html">Market Analysis</a></div><div class="fl"><strong style="font-size:14px">Company</strong><a href="Team.dc.html">Team</a><a href="Careers.dc.html">Careers</a><a href="Contact.dc.html">Contact</a></div><div class="fl"><strong style="font-size:14px">Legal</strong><a href="Risk.dc.html">Risk disclosure</a><a href="Legal.dc.html">Privacy policy</a><a href="Legal.dc.html">Terms of use</a><a href="Legal.dc.html">Grievance contact</a></div></div><p style="margin:32px 0 0;padding-top:24px;border-top:1px solid #15233E;color:#8A9AB8;font-size:13px;line-height:1.7">Risk disclosure: Trading in futures and options involves substantial risk of loss and is not suitable for every investor. Past performance is not indicative of future results. Nothing on this website is investment advice or an offer to buy or sell securities. [ADD REGISTRATION AND REGULATORY STATUS, IF APPLICABLE.] This website is not directed at US persons or any person where such use would be contrary to local law.</p><p style="margin:16px 0 0;color:#8A9AB8;font-size:13px">© 2026 AiKnow Labs Pvt. Ltd. All rights reserved.</p></div></footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#2DD4BF"},"$preview":{"width":1440,"height":4000}}'>
+class Component extends DCLogic {
+defLegs() {
+return [
+{id: 1, type: 'CE', side: 'SELL', strike: '6900', prem: '18', qty: '1'},
+{id: 2, type: 'PE', side: 'SELL', strike: '6700', prem: '20', qty: '1'}
+];
+}
+fmt(n) {
+if (!isFinite(n)) return '-';
+return (Math.round(n * 100) / 100).toLocaleString('en-US', {maximumFractionDigits: 2});
+}
+compute(spotStr, legs) {
+const spot = parseFloat(spotStr);
+if (!(spot > 0)) return {error: 'Enter a valid spot price greater than zero.'};
+const L = [];
+for (let i = 0; i < legs.length; i++) {
+const l = legs[i];
+const k = parseFloat(l.strike), p = parseFloat(l.prem), q = parseFloat(l.qty);
+if (!(k > 0) || !(p >= 0) || !(q > 0)) return {error: 'Check the strike, premium and quantity for leg ' + (i + 1) + '.'};
+L.push({t: l.type, sg: l.side === 'BUY' ? 1 : -1, k: k, p: p, q: q});
+}
+const pay = (S) => {
+let a = 0;
+L.forEach((l) => {
+const iv = l.t === 'CE' ? Math.max(S - l.k, 0) : Math.max(l.k - S, 0);
+a += l.sg * (iv - l.p) * l.q;
+});
+return a;
+};
+const ks = Array.from(new Set(L.map((l) => l.k))).sort((a, b) => a - b);
+const pts = [0].concat(ks);
+const vals = pts.map(pay);
+let su = 0;
+L.forEach((l) => { if (l.t === 'CE') su += l.sg * l.q; });
+const maxP = su > 1e-9 ? 'Unlimited' : this.fmt(Math.max.apply(null, vals));
+const maxL = su < -1e-9 ? 'Unlimited' : this.fmt(Math.min.apply(null, vals));
+const be = [];
+const add = (x) => { if (x > 0 && isFinite(x) && !be.some((b) => Math.abs(b - x) < 1e-6)) be.push(x); };
+for (let i = 0; i < pts.length - 1; i++) {
+const v0 = vals[i], v1 = vals[i + 1];
+if (Math.abs(v0) < 1e-9) add(pts[i]);
+if (v0 * v1 < 0) add(pts[i] - v0 * (pts[i + 1] - pts[i]) / (v1 - v0));
+}
+const last = vals.length - 1;
+if (Math.abs(vals[last]) < 1e-9) add(pts[last]);
+if (Math.abs(su) > 1e-9) { const x = pts[last] - vals[last] / su; if (x > pts[last] + 1e-9) add(x); }
+be.sort((a, b) => a - b);
+let net = 0;
+L.forEach((l) => { net += -l.sg * l.p * l.q; });
+const kmin = ks[0], kmax = ks[ks.length - 1];
+const pad = Math.max(spot * 0.05, (kmax - kmin) * 0.35, 1);
+const lo = Math.max(0, Math.min(spot, kmin) - pad);
+const hi = Math.max(spot, kmax) + pad;
+const N = 160;
+const xs = [], ys = [];
+for (let i = 0; i <= N; i++) { const x = lo + (hi - lo) * i / N; xs.push(x); ys.push(pay(x)); }
+let ymin = Math.min(0, Math.min.apply(null, ys)), ymax = Math.max(0, Math.max.apply(null, ys));
+if (ymax - ymin < 1e-9) { ymax = 1; ymin = -1; }
+const yp = (ymax - ymin) * 0.12;
+ymin -= yp; ymax += yp;
+const W = 640, H = 360, ml = 64, mr = 20, mt = 18, mb = 40;
+const X = (x) => ml + (x - lo) / (hi - lo) * (W - ml - mr);
+const Y = (y) => mt + (ymax - y) / (ymax - ymin) * (H - mt - mb);
+const r1 = (n) => Math.round(n * 10) / 10;
+const line = xs.map((x, i) => r1(X(x)) + ',' + r1(Y(ys[i]))).join(' ');
+const z = r1(Y(0));
+const poly = (f) => xs.map((x, i) => r1(X(x)) + ',' + r1(Y(f(ys[i])))).join(' ') + ' ' + r1(X(hi)) + ',' + z + ' ' + r1(X(lo)) + ',' + z;
+const xticks = [];
+for (let i = 0; i <= 4; i++) { const v = lo + (hi - lo) * i / 4; xticks.push({label: Math.round(v).toLocaleString('en-US'), style: 'left:' + (X(v) / W * 100) + '%;top:' + ((H - mb + 8) / H * 100) + '%'}); }
+const yticks = [];
+for (let i = 0; i <= 4; i++) {
+const v = ymin + (ymax - ymin) * i / 4;
+yticks.push({label: this.fmt(v), gridStyle: 'left:' + (ml / W * 100) + '%;right:' + (mr / W * 100) + '%;top:' + (Y(v) / H * 100) + '%', labelStyle: 'right:' + (100 - (ml - 8) / W * 100) + '%;top:' + (Y(v) / H * 100) + '%'});
+}
+const markers = L.map((l, i) => ({
+lineStyle: 'left:' + (X(l.k) / W * 100) + '%;top:' + (mt / H * 100) + '%;bottom:' + (mb / H * 100) + '%',
+tagStyle: 'left:' + (X(l.k) / W * 100) + '%;top:' + ((mt + 2 + (i % 2) * 16) / H * 100) + '%',
+label: (l.sg > 0 ? 'Buy ' : 'Sell ') + l.t + ' ' + l.k
+}));
+return {
+ok: true, line: line, zeroY: z, ml: ml, xr: W - mr,
+profitPoly: poly((v) => Math.max(v, 0)), lossPoly: poly((v) => Math.min(v, 0)),
+spotX: r1(X(spot)), spotStyle: 'left:' + (X(spot) / W * 100) + '%;top:' + ((H - mb + 24) / H * 100) + '%',
+xticks: xticks, yticks: yticks, markers: markers,
+maxProfit: maxP, maxLoss: maxL,
+breakeven: be.length ? be.map((b) => this.fmt(b)).join(' and ') : 'None',
+net: (net >= 0 ? 'Net credit ' : 'Net debit ') + this.fmt(Math.abs(net)),
+atSpot: this.fmt(pay(spot)),
+atSpotPos: pay(spot) >= 0
+};
+}
+renderVals() {
+const S = this.state || {};
+const spot = S.spot !== undefined ? S.spot : '6800';
+const legs = S.legs || this.defLegs();
+const applied = S.applied || {spot: '6800', legs: this.defLegs()};
+const res = this.compute(applied.spot, applied.legs);
+const setLeg = (i, k, v) => {
+const cur = (this.state && this.state.legs) || this.defLegs();
+this.setState({legs: cur.map((x, j) => (j === i ? Object.assign({}, x, {[k]: v}) : x))});
+};
+const legItems = legs.map((l, i) => ({
+id: l.id, n: i + 1, type: l.type, side: l.side, strike: l.strike, prem: l.prem, qty: l.qty,
+onType: (e) => setLeg(i, 'type', e.target.value),
+onSide: (e) => setLeg(i, 'side', e.target.value),
+onStrike: (e) => setLeg(i, 'strike', e.target.value),
+onPrem: (e) => setLeg(i, 'prem', e.target.value),
+onQty: (e) => setLeg(i, 'qty', e.target.value),
+onRemove: () => {
+const cur = (this.state && this.state.legs) || this.defLegs();
+if (cur.length > 1) this.setState({legs: cur.filter((x, j) => j !== i)});
+}
+}));
+return {
+accent: this.props.accent || '#2DD4BF',
+calc: Object.assign({}, res, {
+hasError: !!res.error, error: res.error || '',
+spot: spot, legs: legItems, canAdd: legs.length < 4, canRemove: legs.length > 1,
+onSpot: (e) => this.setState({spot: e.target.value}),
+onAdd: () => {
+const cur = (this.state && this.state.legs) || this.defLegs();
+if (cur.length < 4) this.setState({legs: cur.concat([{id: Date.now(), type: 'CE', side: 'BUY', strike: '', prem: '', qty: '1'}])});
+},
+onCalc: () => this.setState({applied: {spot: spot, legs: legs.map((x) => Object.assign({}, x))}}),
+onReset: () => this.setState({spot: '6800', legs: this.defLegs(), applied: null})
+})
+};
+}
+}
+</script>
+</body>
+</html>
