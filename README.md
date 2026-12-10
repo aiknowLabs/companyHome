@@ -77,6 +77,11 @@ It is generated: edit the text in tools/make_advisor.py, run `python tools/make_
 (It takes its header, footer and page style from Flyx.dc.html, so run it again after changing those.)
 The short card on the Team page (Advisory board) links to it with "View full profile"; that card is edited in Team.dc.html / Team-light.dc.html.
 
+## Publishing (GitHub Pages)
+.github/workflows/pages.yml publishes site/ to aiknow.in on every push to main. One-time setup in the repository:
+Settings > Pages > Build and deployment > Source: "GitHub Actions" (custom domain: aiknow.in).
+So: edit a design file, run `python tools/build_site.py`, commit (including site/) and push.
+
 ## Before launch
 - Replace placeholders in square brackets: team bios, registration and regulatory status, emails and phone, legal pages.
 - Replace the reference images with images you own or have licensed. The hero and trading-desk photos were cropped from screenshots that showed other websites' source tags.

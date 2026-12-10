@@ -385,6 +385,9 @@ def main():
 
     # domain files
     write(os.path.join(SITE, 'HOW-TO-OPEN.txt'), HOW_TO_OPEN.replace('\n', '\r\n'))
+    # GitHub Pages: custom domain, and serve files as they are (no Jekyll processing)
+    write(os.path.join(SITE, 'CNAME'), urllib.parse.urlparse(SITE_URL).netloc + '\n')
+    write(os.path.join(SITE, '.nojekyll'), '')
     write(os.path.join(SITE, 'robots.txt'),
           'User-agent: *\nAllow: /\nDisallow: /404.html\n\nSitemap: %s/sitemap.xml\n' % SITE_URL)
     urls = ''.join('  <url><loc>%s/%s</loc><lastmod>%s</lastmod></url>\n' % (SITE_URL, u, date.today().isoformat())
