@@ -77,6 +77,12 @@ It is generated: edit the text in tools/make_advisor.py, run `python tools/make_
 (It takes its header, footer and page style from Flyx.dc.html, so run it again after changing those.)
 The short card on the Team page (Advisory board) links to it with "View full profile"; that card is edited in Team.dc.html / Team-light.dc.html.
 
+## How it works page
+HowItWorks.dc.html (and -light) -> how-it-works.html is the detail page behind the "View more" button under
+How it works on the home page. It is generated from the design in tools/source/pipeline-detail.html:
+edit that file (or tools/make_how_it_works.py), run `python tools/make_how_it_works.py`, then rebuild the site.
+All values on the page are marked as illustrative examples; replace them with real settings only if you want them public.
+
 ## Publishing (GitHub Pages)
 .github/workflows/pages.yml publishes site/ to aiknow.in on every push to main. One-time setup in the repository:
 Settings > Pages > Build and deployment > Source: "GitHub Actions" (custom domain: aiknow.in).
